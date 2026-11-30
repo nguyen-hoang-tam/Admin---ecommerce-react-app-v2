@@ -6,6 +6,7 @@ import {
   AppstoreOutlined,
   LogoutOutlined,
   UserOutlined,
+  GiftOutlined,
 } from '@ant-design/icons';
 import { Outlet, useNavigate, useLocation } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
@@ -40,6 +41,11 @@ const AdminLayout = () => {
       key: '/admin/products',
       icon: <AppstoreOutlined />,
       label: 'Quản lý sản phẩm',
+    },
+    {
+      key: '/admin/voucher',
+      icon: <GiftOutlined />,
+      label: 'Quản lý voucher',
     },
   ];
 
@@ -89,6 +95,7 @@ const AdminLayout = () => {
   const getPageTitle = () => {
     if (location.pathname.includes('products')) return 'Quản lý sản phẩm';
     if (location.pathname.includes('orders')) return 'Quản lý đơn hàng';
+    if (location.pathname.includes('voucher')) return 'Quản lý voucher';
     return 'Dashboard';
   };
 

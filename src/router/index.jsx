@@ -7,6 +7,7 @@ import AdminLayout from '../components/layout/AdminLayout';
 import Dashboard from '../pages/Dashboard';
 import OrderManagement from '../pages/OrderManagement';
 import ProductManagement from '../pages/ProductManagement';
+import VoucherManagement from '../pages/VoucherManagement';
 
 export const router = createBrowserRouter([
   {
@@ -28,6 +29,7 @@ export const router = createBrowserRouter([
           { path: 'dashboard', element: <Dashboard /> },
           { path: 'orders', element: <OrderManagement /> },
           { path: 'products', element: <ProductManagement /> },
+          { path: 'voucher', element: <VoucherManagement /> },
         ],
       },
     ],

@@ -188,22 +188,14 @@ const ProductManagement = () => {
       dataIndex: 'category',
       key: 'category',
       width: 120,
-      render: (cat) => (
-        <Tag bordered={false} color="blue" style={{ padding: '3px 10px', fontSize: 12, borderRadius: 10 }}>
-          {cat || 'Khác'}
-        </Tag>
-      ),
+      render: (cat) => <Text style={{ fontSize: 13 }}>{cat || 'Khác'}</Text>,
     },
     {
       title: 'Brand',
       dataIndex: 'brand',
       key: 'brand',
       width: 110,
-      render: (brand) => (
-        <Tag bordered={false} color="geekblue" style={{ padding: '3px 10px', fontSize: 12, borderRadius: 10, border: 'none' }}>
-          {brand || 'Khác'}
-        </Tag>
-      ),
+      render: (brand) => <Text style={{ fontSize: 13 }}>{brand || 'Khác'}</Text>,
     },
     {
       title: 'Giá bán',
