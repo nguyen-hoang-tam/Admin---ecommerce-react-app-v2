@@ -1,6 +1,6 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Modal, Form, Input, InputNumber, Select, Row, Col, DatePicker, Divider } from 'antd';
-import { CheckOutlined, TagOutlined, DollarOutlined, ClockCircleOutlined, TeamOutlined } from '@ant-design/icons';
+import { CheckOutlined, DollarOutlined, ClockCircleOutlined, TeamOutlined } from '@ant-design/icons';
 import dayjs from 'dayjs';
 
 const { RangePicker } = DatePicker;
@@ -18,6 +18,8 @@ const VoucherModal = ({ open, onClose, onSubmit, initialData = null }) => {
   const isEdit = Boolean(initialData);
   const [form] = Form.useForm();
   const selectedType = Form.useWatch('type', form);
+
+  const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     if (open) {
@@ -49,15 +51,16 @@ const VoucherModal = ({ open, onClose, onSubmit, initialData = null }) => {
     }
   }, [open, initialData, form]);
 
-  const handleFinish = (values) => {
-    onSubmit?.(values);
-    handleClose()
-  };
-
-const handleClose = () => {
+  const handleFinish = async (values) => {
     if (submitting) return;
-    form.resetFields();
-    onClose();
+    try {
+      setSubmitting(true);
+      await onSubmit?.(values);
+      form.resetFields();
+      onClose();
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (

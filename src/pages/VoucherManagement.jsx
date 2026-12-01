@@ -3,10 +3,10 @@ import { Table, Tag, Typography, Space, Button, message, Card, Popconfirm, Toolt
 import { PlusOutlined, EditOutlined, DeleteOutlined, CopyOutlined } from '@ant-design/icons';
 
 import AddVoucherModal from '../components/modal/VoucherModal';
-import { addVoucherAPI, updateVoucherAPI, deleteVoucherAPI } from '../features/vouchers/voucherAPI';
+import { addVoucherAPI, updateVoucherAPI, checkVoucherCodeExists,deleteVoucherAPI  } from '../features/vouchers/voucherAPI';
 
 import { db } from '../lib/firebase';
-import { collection, onSnapshot } from 'firebase/firestore';
+import { collection, onSnapshot,getDocs } from 'firebase/firestore';
 
 const { Title, Text } = Typography;
 
@@ -36,18 +36,15 @@ const VoucherManagement = () => {
     setVouchers(vouchersData);
   };
 
-  const fetchVouchers = async () => {
-    try {
-      setLoading(true);
-      const querySnapshot = await getDocs(collection(db, 'vouchers'));
-      processVoucherData(querySnapshot);
-    } catch (error) {
-      console.error('Lỗi fetch data: ', error);
-      message.error('Không thể tải danh sách sản phẩm!');
-    } finally {
-      setLoading(false);
-    }
-  };
+  const handleDeleteVoucher = async (voucherId) => {
+  try {
+    await deleteVoucherAPI(voucherId);
+    message.success('Đã xóa voucher thành công!');
+  } catch (error) {
+    console.error('Lỗi xóa voucher:', error);
+    message.error('Không thể xóa voucher: ' + (error?.message || 'Có lỗi xảy ra'));
+  }
+};
 
   const handleSubmitVouchers = async (values) => {
     try {
@@ -55,18 +52,19 @@ const VoucherManagement = () => {
             await updateVoucherAPI(editingVouchers.id, values);
             message.success('Cập nhật voucher thành công!');
           } else {
+            const exists = await checkVoucherCodeExists(values.code);
+            if (exists) {
+              throw new Error('Mã voucher đã tồn tại. Vui lòng sử dụng mã khác.');
+            }
             await addVoucherAPI(values);
             message.success('Thêm voucher thành công!');
           }
-          setEditingVouchers(null);
-          fetchVouchers();
-    }
+          setEditingVouchers(null);    }
     catch (error){
       console.log ('Lỗi lưu voucher', error)
       message.error('Thao tác thất bại: ' + (error?.message || 'Có lỗi xảy ra'));
     }
   };
-
 
   useEffect(() => {
     setLoading(true);
@@ -125,10 +123,6 @@ const VoucherManagement = () => {
     setAddModalVisible(true);
   };
 
-  const handleDeleteVoucher = (voucherId) => {
-    setVouchers((prev) => prev.filter((item) => item.id !== voucherId));
-    message.success('Đã xóa voucher thành công!');
-  };
 
   const columns = [
     {
